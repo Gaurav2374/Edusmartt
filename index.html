@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Learning Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎓 EduSmart</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Welcome to EduSmart</h2>
+        <p>Learn Today, Build Your Future!</p>
+        <button onclick="showMessage()">Start Learning</button>
+    </section>
+
+    <section class="courses" id="courses">
+        <h2>Our Courses</h2>
+
+        <div class="course-container">
+
+            <div class="course">
+                <h3>HTML</h3>
+                <p>Learn Website Development.</p>
+                <button onclick="enroll('HTML')">Enroll Now</button>
+            </div>
+
+            <div class="course">
+                <h3>CSS</h3>
+                <p>Learn Website Designing.</p>
+                <button onclick="enroll('CSS')">Enroll Now</button>
+            </div>
+
+            <div class="course">
+                <h3>JavaScript</h3>
+                <p>Learn Web Programming.</p>
+                <button onclick="enroll('JavaScript')">Enroll Now</button>
+            </div>
+
+        </div>
+    </section>
+
+<section class="login-section" id="login">
+
+    <h2>Student Login</h2>
+    <p>Welcome back! Login to continue learning.</p>
+
+    <form id="loginForm" onsubmit="loginStudent(event)">
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="studentEmail"
+            placeholder="Enter Your Email"
+            required
+        >
+
+        <input
+            type="password"
+            id="studentPassword"
+            placeholder="Enter Your Password"
+            required
+        >
+
+        <button type="button" onclick="togglePassword()">
+            👁️ Show / Hide
+        </button>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="loginMessage"></p>
+    <p id="loginError" style="color:red;"></p>
+    <p><a href="#" onclick="forgotPassword()">Forgot Password?</a></p>
+    <p id="forgotMessage"></p>
+    <button type="button" onclick="showRegister()">📝 Create New Account</button>
+
+</section>
+
+<section id="dashboard" style="display:none; padding:40px; text-align:center;">
+
+    <h2 id="welcomeStudent">Welcome Student!</h2>
+    <p>Welcome to your EduSmart Dashboard.</p>
+
+    <div class="course-container">
+
+        <div class="course">
+            <h3>📚 My Courses</h3>
+            <p>View your learning courses.</p>
+            <button onclick="openAdmin()">
+                View Courses
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>📝 Online Test</h3>
+            <p>Practice your knowledge.</p>
+            <button onclick="startTest()">
+                Start Test
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>📊 My Results</h3>
+            <p>Check your progress.</p>
+            
+<button onclick="viewResults()">
+    View Results
+</button>
+
+        </div>
+
+        <div class="course">
+            <h3>🎥 Video Lectures</h3>
+            <p>Open an external lecture video.</p>
+            <button onclick="showLecture()">Video Lectures</button>
+        </div>
+
+        <div class="course">
+            <h3>📖 Study Notes</h3>
+            <p>Open an external PDF or notes page.</p>
+            <button onclick="showNotes()">Study Notes</button>
+        </div>
+
+    </div>
+
+    <br>
+    <button onclick="showAttendance()">Attendance</button>
+    <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <button onclick="showProfile()">👤 My Profile</button>
+    <button onclick="showChangePassword()">🔐 Change Password</button>
+    <button onclick="showNotifications()">🔔 Notifications</button>
+    <button onclick="showFeedback()">⭐ Feedback</button>
+    <button onclick="showContact()">📞 Contact Us</button>
+    <button onclick="showAnalytics()">📊 Analytics</button>
+    <button onclick="showStudents()">👨‍🎓 Manage Students</button>
+    <button onclick="showCertificate()">🎓 Get Certificate</button>
+    <button onclick="backupData()">📥 Backup Data</button>
+    <button onclick="document.getElementById('restoreFile').click()">📤 Restore Data</button>
+    <input
+        type="file"
+        id="restoreFile"
+        accept=".json"
+        style="display:none"
+        onchange="restoreData(event)"
+    >
+    <button onclick="openAdmin()">
+        Admin Panel
+    </button>
+    <button onclick="logoutStudent()">Logout</button>
+
+</section>
+
+<section id="certificateSection" style="display:none; padding:40px; text-align:center;">
+    <div id="certificate">
+        <h1>🎓 Certificate of Completion</h1>
+        <h2>EduSmart</h2>
+        <p>This certificate is proudly presented to</p>
+        <h2 id="certificateName">Student Name</h2>
+        <p>For completing the course:</p>
+        <h3 id="certificateCourse">Course Name</h3>
+        <p>Keep Learning & Growing!</p>
+    </div>
+    <button onclick="window.print()">🖨️ Print Certificate</button>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="attendanceSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Attendance Tracker</h2>
+    <p id="attendanceCount">Present: 0 | Absent: 0</p>
+    <button onclick="markAttendance('Present')">Present</button>
+    <button onclick="markAttendance('Absent')">Absent</button>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="profileSection" style="display:none; padding:40px; text-align:center;">
+    <h2>My Profile</h2>
+    <p><b>Name:</b> <span id="profileName"></span></p>
+    <p><b>Email:</b> <span id="profileEmail"></span></p>
+    <button onclick="editProfile()">Edit Profile</button>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="courseSearchSection" style="padding:40px; text-align:center;">
+    <h2>🔍 Search Courses</h2>
+    <input
+        type="text"
+        id="searchCourse"
+        placeholder="Search course..."
+        oninput="searchCourses()"
+    >
+    <div id="courseList" class="course-container" style="margin-top:20px;"></div>
+</section>
+
+<section id="testSection" style="display:none; padding:40px;">
+
+    <h2>Online Test</h2>
+    <p>Answer the following questions.</p>
+
+    <div id="questionContainer"></div>
+
+    <button onclick="submitTest()">
+        Submit Test
+    </button>
+
+    <h3 id="testResult"></h3>
+
+    <button onclick="startTest()">
+        Retake Test
+    </button>
+
+    <button onclick="backToDashboard()">
+        Back to Dashboard
+    </button>
+
+</section>
+<section id="resultsSection"
+         style="display:none; padding:40px; text-align:center;">
+
+    <h2>📊 My Results</h2>
+
+    <div id="resultsContainer"></div>
+
+    <button onclick="clearResults()">
+        Clear History
+    </button>
+
+    <button onclick="backToDashboard()">
+        Back to Dashboard
+    </button>
+
+</section>
+
+<section id="adminSection" style="display:none; padding:40px; text-align:center;">
+
+    <h2>🛠️ EduSmart Admin Panel</h2>
+
+    <h3>Add New Course</h3>
+
+    <form id="courseForm" onsubmit="addCourse(event)">
+
+        <input type="text"
+               id="courseName"
+               placeholder="Enter Course Name"
+               required>
+
+        <br><br>
+
+        <input type="text"
+               id="courseDescription"
+               placeholder="Enter Course Description"
+               required>
+
+        <br><br>
+
+        <button type="submit">Add Course</button>
+
+    </form>
+
+    <h3>Available Courses</h3>
+
+    <div id="adminCourseList"></div>
+
+    <br>
+
+    <button onclick="backToDashboard()">
+        Back to Dashboard
+    </button>
+
+</section>
+
+
+<section id="notificationSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Notifications</h2>
+    <ul id="notificationList"></ul>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="feedbackSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Student Feedback</h2>
+    <label>Rate EduSmart:</label>
+    <select id="feedbackRating">
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Very Good</option>
+        <option value="3">⭐⭐⭐ Good</option>
+        <option value="2">⭐⭐ Average</option>
+        <option value="1">⭐ Poor</option>
+    </select>
+    <br><br>
+    <textarea id="feedbackMessage" placeholder="Write your feedback..."></textarea>
+    <br><br>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+    <p id="feedbackResult"></p>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="contactSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Contact Us</h2>
+    <p>📧 Email: support@edusmart.com</p>
+    <p>📞 Phone: 1234567890</p>
+    <textarea id="contactMessage" placeholder="Write your message..."></textarea>
+    <br><br>
+    <button onclick="sendMessage()">Send Message</button>
+    <p id="contactResult"></p>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="analyticsSection" style="display:none; padding:40px; text-align:center;">
+    <h2>EduSmart Analytics</h2>
+    <div class="chart">
+        <p id="courseBar">Total Courses: 0</p>
+        <p id="testBar">Tests Completed: 0</p>
+        <p id="attendanceBar">Present: 0</p>
+    </div>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="studentSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Student Management</h2>
+    <input type="text" id="newStudentName" placeholder="Enter Student Name">
+    <input type="email" id="newStudentEmail" placeholder="Enter Student Email">
+    <button onclick="addStudent()">Add Student</button>
+    <div id="studentList" class="course-container"></div>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section id="registerSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Student Registration</h2>
+    <input type="text" id="registerName" placeholder="Full Name">
+    <input type="email" id="registerEmail" placeholder="Email Address">
+    <input type="password" id="registerPassword" placeholder="Create Password">
+    <button onclick="registerStudent()">Register</button>
+    <p id="registerMessage"></p>
+    <button onclick="showLogin()">Already have an account? Login</button>
+</section>
+
+<section id="changePasswordSection" style="display:none; padding:40px; text-align:center;">
+    <h2>Change Password</h2>
+    <input type="password" id="oldPassword" placeholder="Enter Old Password">
+    <input type="password" id="newPassword" placeholder="Enter New Password">
+    <button onclick="changePassword()">Update Password</button>
+    <p id="passwordMessage"></p>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+    <footer id="about">
+        <p>© 2026 EduSmart. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

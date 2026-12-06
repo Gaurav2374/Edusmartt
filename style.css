@@ -1,0 +1,342 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+h1, h2, h3 {
+    color: #1d4ed8;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #dbeafe;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+input, textarea, select {
+    width: min(90%, 350px);
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+section {
+    background: white;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.courses,
+.login-section,
+#dashboard,
+#attendanceSection,
+#profileSection,
+#courseSearchSection,
+#testSection,
+#resultsSection,
+#adminSection,
+#notificationSection,
+#feedbackSection,
+#contactSection {
+    padding: 40px 7%;
+}
+
+.courses,
+.login-section {
+    text-align: center;
+}
+
+.course-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.course,
+.course-card {
+    background: white;
+    padding: 30px;
+    width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.course h3,
+.course-card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.course p,
+.course-card p {
+    margin-bottom: 20px;
+}
+
+.login-section {
+    background: #e0e7ff;
+}
+
+.login-section form {
+    max-width: 350px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-section input {
+    width: 100%;
+}
+
+#loginMessage {
+    font-weight: bold;
+    color: #166534;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.dark-mode {
+    background: #0f172a;
+    color: #f9fafb;
+}
+
+.dark-mode section,
+.dark-mode .course,
+.dark-mode .course-card {
+    background: #1e293b;
+    color: #f9fafb;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
+    color: #60a5fa;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .course,
+    .course-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    #dashboard,
+    #attendanceSection,
+    #profileSection,
+    #courseSearchSection,
+    #testSection,
+    #resultsSection,
+    #adminSection,
+    #notificationSection,
+    #feedbackSection,
+    #contactSection {
+        padding: 30px 20px;
+    }
+}
+#certificate {
+    background: white;
+    border: 8px double #d4af37;
+    padding: 40px;
+    text-align: center;
+    margin: 20px;
+    color: #1e293b;
+}
+
+#certificate h1 {
+    color: #d4af37;
+}
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navbar button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .summary-cards {
+        flex-direction: column;
+    }
+
+    .summary-card {
+        width: auto;
+    }
+
+    .course-card {
+        width: auto;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #certificate {
+        padding: 15px;
+        margin: 5px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+.chart {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.bar {
+    background: #2563eb;
+    color: white;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    min-width: 30px;
+    width: fit-content;
+}
+/* Professional Login Design */
+
+#loginSection {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#loginSection h1 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+#loginSection input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#loginSection button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+.password-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.password-box input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#studentSection,
+#analyticsSection {
+    background: #ffffff;
+}
+
+.dark-mode #studentSection,
+.dark-mode #analyticsSection,
+.dark-mode #certificate {
+    background: #1e293b;
+    color: #f9fafb;
+}
+
+#studentList {
+    margin: 20px 0;
+}
